@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>靈魂答案之書 - 跨越時空的指引</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@300;400;700&display=swap');
+
+        :root {
+            --bg-color: #060910;
+            --primary-glow: rgba(160, 180, 255, 0.4);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: #f0f0f0;
+            font-family: 'Noto Serif TC', serif;
+            overflow: hidden;
+            min-height: 100vh;
+            min-height: 100dvh;
+            width: 100vw;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            touch-action: none;
+            position: relative;
+        }
+
+        .universe-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 50% 50%, #0d1226 0%, #060910 100%);
+            z-index: -2;
+        }
+
+        .ethereal-glow {
+            position: fixed;
+            width: 80vw;
+            height: 80vw;
+            background: var(--primary-glow);
+            filter: blur(120px);
+            border-radius: 50%;
+            z-index: -1;
+            opacity: 0.2;
+            animation: cosmic-drift 25s infinite alternate ease-in-out;
+        }
+
+        @keyframes cosmic-drift {
+            0% { transform: translate(-20%, -15%) scale(1); opacity: 0.15; }
+            100% { transform: translate(20%, 15%) scale(1.3); opacity: 0.25; }
+        }
+
+        .mystic-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5em;
+            margin-right: -0.5em;
+            background: linear-gradient(90deg, #fff, #b8c1ec, #fff);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shine 6s linear infinite, glow 3s ease-in-out infinite alternate;
+            text-shadow: 0 0 20px rgba(184, 193, 236, 0.2);
+            line-height: 1.2;
+        }
+
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 2px rgba(255,255,255,0.2)); }
+            to { filter: drop-shadow(0 0 12px rgba(184,193,236,0.6)); }
+        }
+
+        /* 絕對定位的答案面板，避免擠壓首頁空間 */
+        .glass-panel {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, calc(-50% + 30px));
+            background: rgba(255, 255, 255, 0.02);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 40px;
+            padding: 3rem 2.5rem;
+            text-align: center;
+            width: 90%;
+            max-width: 480px;
+            box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+            opacity: 0;
+            transition: all 2s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+            z-index: 50;
+        }
+
+        .glass-panel.show {
+            opacity: 1;
+            transform: translate(-50%, -50%);
+            pointer-events: auto;
+        }
+
+        .answer-text {
+            font-size: 1.5rem;
+            line-height: 2.2;
+            letter-spacing: 0.2em;
+            background: linear-gradient(to bottom, #ffffff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 400;
+        }
+
+        @media (max-width: 640px) {
+            .mystic-title { font-size: 2.2rem; }
+            .answer-text { font-size: 1.3rem; }
+            .instruction-list { font-size: 0.85rem; }
+        }
+
+        .particle {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 0 0 12px white, 0 0 20px var(--primary-glow);
+            opacity: 0;
+            z-index: 5;
+        }
+
+        .instruction-wrapper {
+            margin: 2.5rem 0;
+            text-align: center;
+            opacity: 0.9;
+        }
+
+        .instruction-pre-text {
+            font-size: 0.85rem;
+            letter-spacing: 0.2em;
+            color: #a5b4fc;
+            margin-bottom: 1.2rem;
+            display: inline-block;
+        }
+
+        .instruction-pre-text::before, .instruction-pre-text::after {
+            content: '✧';
+            margin: 0 0.5rem;
+            opacity: 0.6;
+        }
+
+        .instruction-list {
+            text-align: left;
+            display: inline-block;
+            font-size: 0.95rem;
+            line-height: 2.4;
+            letter-spacing: 0.18em;
+        }
+
+        .instruction-list span {
+            color: #818cf8;
+            margin-right: 0.8rem;
+            font-weight: bold;
+        }
+
+        #start-btn {
+            border: 1px solid rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.05);
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+            padding: 1.2rem 3.5rem;
+        }
+
+        #start-btn:active {
+            transform: scale(0.96);
+            background: rgba(255,255,255,0.1);
+        }
+
+        .ripple {
+            position: absolute;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: ripple-effect 2s cubic-bezier(0, 0.5, 0.2, 1) forwards;
+        }
+
+        @keyframes ripple-effect {
+            0% { transform: scale(0); opacity: 0.8; }
+            100% { transform: scale(10); opacity: 0; }
+        }
+
+        .hint-text {
+            position: absolute;
+            bottom: 7%;
+            font-size: 0.75rem;
+            letter-spacing: 0.5em;
+            opacity: 0;
+            transition: opacity 1.5s;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.4);
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="universe-bg"></div>
+    <div class="ethereal-glow"></div>
+
+    <!-- 首頁內容：已完全垂直水平置中 -->
+    <div id="intro-ui" class="flex flex-col items-center justify-center z-10 px-6 transition-all duration-1000 w-full">
+        <div class="mb-2 py-2">
+            <h1 class="mystic-title">答案之書</h1>
+        </div>
+        
+        <div class="w-16 h-[1px] bg-indigo-400/40 mb-2 mt-4"></div>
+        
+        <div class="instruction-wrapper">
+            <p class="instruction-pre-text">開啟答案之書後，請依循以下指引進行儀式</p>
+            <br>
+            <ul class="instruction-list">
+                <li><span>壹</span> 在心中默念一個具體的問題</li>
+                <li><span>貳</span> 閉上眼睛，集中專注力</li>
+                <li><span>參</span> 輕輕點擊虛空中閃爍的星光</li>
+                <li><span>肆</span> 讀出所看到的答案，並靜心思考</li>
+            </ul>
+        </div>
+
+        <div class="mt-8">
+            <button id="start-btn" class="rounded-full backdrop-blur-xl tracking-[0.6em] text-[0.85rem] text-indigo-100 font-light">
+                開啟答案用智慧解讀
+            </button>
+        </div>
+    </div>
+
+    <div id="particle-container" class="absolute inset-0 overflow-hidden pointer-events-none z-0"></div>
+
+    <div id="answer-panel" class="glass-panel">
+        <div class="mb-10 opacity-20">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" class="mx-auto">
+                <circle cx="12" cy="12" r="10"></circle>
+                <path d="M12 2a10 10 0 1 0 10 10H12V2z"></path>
+            </svg>
+        </div>
+        <p id="answer-content" class="answer-text"></p>
+        <button id="reset-btn" class="mt-14 text-[0.65rem] tracking-[0.6em] text-indigo-300/40 uppercase border-b border-transparent hover:border-indigo-300/20 transition-all">重新沈入寧靜</button>
+    </div>
+
+    <div id="hint" class="hint-text">點擊一顆屬於你的宿命之星</div>
+
+    <script>
+        const AudioEngine = {
+            ctx: null,
+            init() {
+                if (!this.ctx) this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+            },
+            playClick() {
+                if (!this.ctx) return;
+                const osc = this.ctx.createOscillator();
+                const gain = this.ctx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(1400, this.ctx.currentTime);
+                osc.frequency.exponentialRampToValueAtTime(700, this.ctx.currentTime + 0.12);
+                gain.gain.setValueAtTime(0.06, this.ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, this.ctx.currentTime + 0.12);
+                osc.connect(gain); gain.connect(this.ctx.destination);
+                osc.start(); osc.stop(this.ctx.currentTime + 0.12);
+            },
+            playReveal() {
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                [220, 277, 330, 415, 440, 554, 659].forEach((freq, i) => {
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + (i * 0.1));
+                    gain.gain.setValueAtTime(0, now);
+                    gain.gain.linearRampToValueAtTime(0.03, now + 0.7 + (i * 0.1));
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 5);
+                    osc.connect(gain); gain.connect(this.ctx.destination);
+                    osc.start(now + (i * 0.1)); osc.stop(now + 6);
+                });
+            }
+        };
+
+        const answers = [
+            "順其自然，答案就在風中。", "這是一個值得等待的結果。", "勇敢跨出那一步，路會自己展開。", "此刻的沈默，是為了更響亮的綻放。", "你內心的直覺，就是最正確的指引。",
+            "試著換個角度，陰影背後全是陽光。", "有些事不需要強求，它會以更好的方式歸來。", "現在的努力，正悄悄地開花結果。", "給予自己一點寬容，你已經做得很好了。", "是的，就是現在。",
+            "保持平靜，海浪終會回歸安寧。", "這是一場必要的洗禮。", "信任宇宙的安排，一切都在最好的時間點。", "放下執念，你會看見更寬廣的天空。", "去做吧，宇宙會為你鋪好前進的墊腳石。",
+            "你需要更多的休息與獨處。", "答案就在你最初想到的那個念頭裡。", "別被眼前的迷霧遮蔽了遠方的星光。", "這是一個轉折點，而不是終點。", "世界正在以你不知道的方式愛著你。",
+            "再給自己一點時間，不必急於定論。", "現在的困惑，是智慧生成的土壤。", "大膽地說出你的渴望，能量正在匯聚。", "你需要去接觸自然，重新找回平衡。", "這件事的價值，在於你體驗的過程。",
+            "保持溫柔，那是你最有力量的武器。", "那個一直等待的機會即將出現。", "你的善良會為你帶來意想不到的轉機。", "把焦點放回自己身上。", "答案就在沈默的呼吸之間。",
+            "你不需要向任何人證明自己。", "這是一個新的開始。", "去尋求一個你信任的人的建議。", "現在不是行動的最佳時機，請再觀察。", "你的勇氣，正在安靜地發光。",
+            "事情比你想像的要簡單得多。", "放下擔憂，這件事會圓滿解決。", "多聽聽你靈魂深處的微弱聲音。", "接受不完美，那是生命的本質。", "你會在明天早晨醒來時得到啟示。",
+            "你需要去旅行，或是換個環境。", "愛是唯一的答案。", "不要害怕失敗，它只是成功的另一種面貌。", "這是一條通往成長的必經之路。", "專注於你擁有的，而非你失去的。",
+            "保持微笑，好運正在敲門。", "你所擔心的事，有百分之九十不會發生。", "嘗試一件你從未做過的事。", "那是靈魂在提醒你，該轉彎了。", "每一朵花都有自己的花期，你也一樣。",
+            "現在就去做，不要再猶豫了。", "你需要原諒某個人，特別是你自己。", "你的心知道方向。", "這不是你的錯，請放下這份重擔。", "明天會更好。",
+            "這是一次靈魂的冒險。", "沈住氣，最好的還在後頭。", "你已經擁有了所有的資源。", "只要你相信，它就是真的。", "去感受當下的每一口呼吸。", "這是一個豐盛的徵兆。",
+            "不要回頭，前方有光。", "保持專注，誘惑會讓你迷路。", "有些事情需要一點距離才能看清。", "你所付出的，終將以某種方式回饋。", "現在請沈默，答案在安靜中產生。", "去尋找那個讓你感到快樂的理由。",
+            "這件事會需要一點耐力。", "不要被恐懼操縱了你的決定。", "你已經準備好了，雖然你以為還沒。", "換個環境，運氣就會跟著換。", "今天請對身邊的人多一點溫柔。", "一切都是暫時的。",
+            "你的夢境會給你暗示。", "多喝水，多呼吸，讓能量流動。", "去感謝那些曾經傷害過你的人。", "這是一個充滿奇蹟的時刻。", "保持低調，你的實力會說明一切。", "你正在前往正確的軌道上。",
+            "給予就是最好的獲得。", "試著原諒那個不完美的決定。", "不要因為別人的評價而動搖。", "去聽聽音樂，讓靈魂放鬆。", "你是一個發光體。", "這件事有另一個出口。", "不要急著否定自己。",
+            "去擁抱你的脆弱。", "這是一個練習勇敢的機會。", "現在請閉上嘴，用心聽。", "好消息就在下一個轉角。", "你的直覺是準確的。", "這件事會帶來長遠的收穫。", "不要在憤怒時做決定。",
+            "試著寫下來，混亂就會變清晰。", "你值得被愛，無條件地。", "這是一場靈魂的馬拉松。", "保持謙卑，大門會為你而開。", "你的光芒無法被掩蓋。", "這件事會圓滿。", "去做那個你最害怕的選擇。",
+            "你需要更多的陽光。", "這是宇宙給你的測試。", "不要忘記你的初心。", "你會遇見一個貴人。", "這件事需要你主動出擊。", "保持耐心，時機尚未成熟。", "去做點讓自己開心的事。", "你已經贏了。",
+            "試著退後一步。", "這是一份包裝成困難的禮物。", "相信奇蹟。", "你的努力有人在看。", "去向他人尋求幫助，這不丟臉。", "你需要睡個好覺。", "答案就藏在細節裡。", "這是一次重生的機會。",
+            "不要被表象蒙蔽了。", "你需要更堅定一點。", "這件事會發展得很快。", "給自己一個大大的擁抱。", "保持清醒，機會稍縱即逝。", "這是一個值得慶祝的時刻。", "你所尋找的，正也在尋找你。",
+            "保持溫暖。", "這是一個完美的契機。", "去做你熱愛的事。", "這件事會讓你變得更強大。", "不需要解釋，時間會證明。", "這是一場與自己的對話。", "不要預設結果。", "去看看大海或高山。",
+            "你的能量正在提升。", "這是一個清理舊事物的時機。", "保持喜悅。", "這件事會轉危為安。", "你已經做到了。", "去愛吧，就像從未受過傷一樣。", "這是一個深刻的學習。", "不要抗拒改變。",
+            "你的路就在腳下。", "這是一場溫柔的革命。", "保持善良，世界會回應你。", "這件事會帶你到更高的地方。", "你需要更多信心。", "這是一個豐盛的宇宙。", "答案在你的夢裡。",
+            "這是一場靈魂的修行。", "保持真實。", "這件事會順利進行。", "你已經被保護著。", "去分享你的快樂。", "這是一個充滿希望的徵兆。", "不要輕言放棄。", "你的勇氣是無價的。",
+            "這是一次驚喜的相遇。", "保持流動。", "這件事會讓你大吃一驚。", "你已經具備了一切條件。", "去追求你的夢想。", "這是一個美好的安排。", "不要在疲憊時放棄。", "你的靈魂是自由的。",
+            "這是一場生命的盛宴。", "保持覺察。", "這件事會讓你感到欣慰。", "你已經在路上了。", "去創造你的未來。", "這是一個神聖的時刻。", "不要被過去束縛。", "你的存在就是意義。",
+            "這是一場奇幻旅程。", "保持平衡。", "這件事會讓你學會放手。", "你已經被深深愛著。", "去尋找你的光。", "這是一個深刻的洞見。", "不要害怕孤獨。", "你的心靈是強大的。",
+            "這是一場靈魂的舞蹈。", "保持純粹。", "這件事會讓你重獲新生。", "你已經被賦予了力量。", "去實踐你的承諾。", "這是一個美好的起點。", "不要忘記微笑。", "你的生命是璀璨的。",
+            "這是一場愛的冒險。", "保持平靜。", "這件事會讓你感到安定。", "你已經被指引著。", "去發現生活的美好。", "這是一個充滿可能性的時刻。", "不要被恐懼阻擋。", "你的夢想會實現。",
+            "這是一場心靈的覺醒。", "保持堅定。", "這件事會讓你學會愛。", "你已經被支持著。", "去活出你的真理。", "這是一個深刻的祝福。", "不要害怕未知的未來。", "你的力量源於內心。",
+            "這是一場靈魂的冒險。", "保持溫柔。", "這件事會讓你感到滿足。", "你已經被看見。", "去散播你的溫暖。", "這是一個美好的轉向。", "不要被雜音干擾。", "你的直覺是神聖的。",
+            "這是一場生命的奇蹟。", "保持喜悅。", "這件事會讓你學會信任。", "你已經被引導到此。", "去體驗每一刻。", "這是一個豐盛的開始。", "不要害怕挑戰。", "你的靈魂閃閃發光。",
+            "這是一場愛的洗禮。", "保持覺醒。", "這件事會讓你重獲信心。", "你已經被療癒。", "去追求你的熱忱。", "這是一個美好的徵兆。", "不要被過去糾纏。", "你的未來是光明的。",
+            "這是一場心靈的盛宴。", "保持平衡。", "這件事會讓你感到幸福。", "你已經被深愛著。", "去活出你的精彩。", "這是一個神聖的契約。", "不要害怕改變。", "你的靈魂是永恆的。",
+            "這是一場生命的慶典。", "保持專注。", "這件事會讓你學會包容。", "你已經被肯定。", "去發現隱藏的寶藏。", "這是一個完美的解答。", "不要被困難嚇倒。", "你的勇氣會開花。",
+            "這是一場靈魂的昇華。", "保持真實。", "這件事會讓你感到喜悅。", "你已經被選中。", "去創造你的奇蹟。", "這是一個充滿希望的時刻。", "不要被偏見左右。", "你的存在是完美的。",
+            "這是一場愛的傳遞。", "保持平靜。", "這件事會讓你學會寬恕。", "你已經被救贖。", "去擁抱你的生命。", "這是一個深刻的體驗。", "不要害怕展現自我。", "你的光芒照亮世界。",
+            "沈默是你最好的回答。", "去感謝那些生命中的遺憾。", "這不是巧合，是注定。", "你需要更有主見一些。", "保持熱忱，即便沒人看見。", "這件事會轉化為你的養分。", "你已經超越了過去的自己。", "去尋找那個能讓你大笑的人。",
+            "這是一個充滿恩典的時刻。", "不要被流言蜚語傷害。", "你不需要做得更好，你已經夠好了。", "這件事會讓你明白什麼是珍貴。", "保持清澈的目光。", "這是一個深呼吸的機會。", "不要在夜晚做決定。", "你的未來比你想像的更廣闊。"
+        ];
+
+        const container = document.getElementById('particle-container');
+        const introUi = document.getElementById('intro-ui');
+        const answerPanel = document.getElementById('answer-panel');
+        const answerContent = document.getElementById('answer-content');
+        const hint = document.getElementById('hint');
+        const startBtn = document.getElementById('start-btn');
+        const resetBtn = document.getElementById('reset-btn');
+
+        let isRevealed = false;
+
+        function createParticles() {
+            container.innerHTML = '';
+            const count = window.innerWidth > 768 ? 65 : 45;
+            for (let i = 0; i < count; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                const size = Math.random() * 4 + 2.5;
+                p.style.width = `${size}px`;
+                p.style.height = `${size}px`;
+                p.style.left = `${Math.random() * 90 + 5}%`;
+                p.style.top = `${Math.random() * 75 + 12}%`;
+                
+                const duration = 5000 + Math.random() * 5000;
+                const delay = -Math.random() * 10000;
+
+                p.animate([
+                    { transform: 'translate(0, 0) scale(1)', opacity: 0.1 },
+                    { transform: `translate(${Math.random()*40-20}px, ${Math.random()*40-20}px) scale(1.8)`, opacity: 0.8 },
+                    { transform: 'translate(0, 0) scale(1)', opacity: 0.1 }
+                ], {
+                    duration: duration,
+                    iterations: Infinity,
+                    delay: delay,
+                    easing: 'ease-in-out'
+                });
+
+                p.onclick = (e) => handleReveal(e);
+                p.ontouchstart = (e) => handleReveal(e);
+                container.appendChild(p);
+                setTimeout(() => p.style.opacity = '0.5', 100);
+            }
+        }
+
+        function handleReveal(e) {
+            if (isRevealed) return;
+            isRevealed = true;
+            
+            AudioEngine.playClick();
+            
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            createRipple(clientX, clientY);
+
+            const particles = document.querySelectorAll('.particle');
+            particles.forEach(p => {
+                p.style.transition = 'all 1.8s cubic-bezier(0.5, 0, 0.2, 1)';
+                p.style.left = '50%';
+                p.style.top = '45%';
+                p.style.opacity = '0';
+                p.style.transform = 'scale(0)';
+            });
+
+            hint.style.opacity = '0';
+
+            setTimeout(() => {
+                AudioEngine.playReveal();
+                const randomAnswer = answers[Math.floor(Math.random() * answers.length)];
+                answerContent.innerText = randomAnswer;
+                answerPanel.classList.add('show');
+            }, 1600);
+        }
+
+        function createRipple(x, y) {
+            const r = document.createElement('div');
+            r.className = 'ripple';
+            r.style.left = `${x - 20}px`;
+            r.style.top = `${y - 20}px`;
+            r.style.width = '40px';
+            r.style.height = '40px';
+            document.body.appendChild(r);
+            setTimeout(() => r.remove(), 2000);
+        }
+
+        startBtn.addEventListener('click', () => {
+            AudioEngine.init();
+            AudioEngine.playClick();
+            introUi.style.opacity = '0';
+            introUi.style.transform = 'scale(0.98)';
+            setTimeout(() => {
+                introUi.classList.add('hidden');
+                introUi.style.display = 'none'; 
+                createParticles();
+                hint.style.opacity = '0.4';
+                container.classList.remove('pointer-events-none');
+            }, 1000);
+        });
+
+        resetBtn.addEventListener('click', () => {
+            AudioEngine.playClick();
+            answerPanel.classList.remove('show');
+            setTimeout(() => {
+                isRevealed = false;
+                introUi.style.display = 'flex';
+                introUi.classList.remove('hidden');
+                void introUi.offsetWidth; 
+                introUi.style.opacity = '1';
+                introUi.style.transform = 'scale(1)';
+                container.innerHTML = '';
+            }, 1500);
+        });
+
+        window.oncontextmenu = (e) => e.preventDefault();
+    </script>
+</body>
+</html>
